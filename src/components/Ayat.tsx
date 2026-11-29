@@ -1,3 +1,5 @@
+import { MelatiDivider } from "./SundaOrnaments";
+
 export function Ayat() {
   return (
     <section
@@ -16,7 +18,7 @@ export function Ayat() {
           إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
         </p>
 
-        <div className="mx-auto my-6 h-px w-14 bg-line" aria-hidden="true" />
+        <MelatiDivider className="my-6" />
 
         <blockquote className="m-0">
           <p className="font-serif text-base italic leading-[1.8] text-ink sm:text-[1.0625rem]">

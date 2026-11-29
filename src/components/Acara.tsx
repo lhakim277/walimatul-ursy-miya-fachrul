@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { WEDDING_DATA, buildCalendarIcs } from "@/lib/weddingData";
-import { CalendarIcon, MapPinIcon } from "./Icons";
+import { CalendarIcon, CheckIcon, CopyIcon, MapPinIcon } from "./Icons";
 import { useInvitation } from "./InvitationProvider";
+import { MelatiDivider } from "./SundaOrnaments";
 
 interface TimeLeft {
   days: string;
@@ -51,6 +52,9 @@ export function Acara() {
   const { showToast } = useInvitation();
   const { event } = WEDDING_DATA;
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(INITIAL_TIME);
+  const [copiedAddress, setCopiedAddress] = useState(false);
+
+  const fullAddress = [event.locationTitle, ...event.locationLines].join(", ");
 
   useEffect(() => {
     const targetMs = new Date(WEDDING_DATA.eventTargetIso).getTime();
@@ -59,6 +63,17 @@ export function Acara() {
     const timer = setInterval(update, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  const handleCopyAddress = async () => {
+    try {
+      await navigator.clipboard.writeText(fullAddress);
+      setCopiedAddress(true);
+      showToast("Alamat disalin ke papan klip");
+      setTimeout(() => setCopiedAddress(false), 2000);
+    } catch {
+      showToast("Gagal menyalin alamat. Silakan pilih dan salin teks secara manual");
+    }
+  };
 
   const handleDownloadCalendar = () => {
     try {
@@ -115,7 +130,7 @@ export function Acara() {
           </p>
           <p className="mt-1 text-base text-ink">Pukul {event.time}</p>
 
-          <div className="mx-auto my-5 h-px w-12 bg-line" aria-hidden="true" />
+          <MelatiDivider className="my-5" />
 
           <p className="text-base leading-[1.65] text-ink">
             <span className="block font-medium text-teak">
@@ -128,7 +143,20 @@ export function Acara() {
             ))}
           </p>
 
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <button
+            type="button"
+            onClick={handleCopyAddress}
+            className="mt-3 inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm px-3 text-sm font-medium text-gold transition-colors hover:text-teak"
+          >
+            {copiedAddress ? (
+              <CheckIcon className="h-4 w-4" />
+            ) : (
+              <CopyIcon className="h-4 w-4" />
+            )}
+            <span>{copiedAddress ? "Alamat tersalin" : "Salin alamat"}</span>
+          </button>
+
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <a
               href={WEDDING_DATA.mapsUrl}
               target="_blank"
@@ -164,12 +192,12 @@ export function Acara() {
           >
             {countdownUnits.map((unit) => (
               <div key={unit.id} className="px-2">
-                <b
+                <span
                   id={unit.id}
                   className="block font-serif text-[1.75rem] font-normal leading-none text-teak tabular-nums sm:text-[2.1rem]"
                 >
                   {unit.value}
-                </b>
+                </span>
                 <span className="mt-1.5 block text-[0.8125rem] font-medium text-muted">
                   {unit.label}
                 </span>

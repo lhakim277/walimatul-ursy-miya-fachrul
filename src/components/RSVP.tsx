@@ -254,7 +254,7 @@ export function RSVP() {
               <p
                 id="wn-error"
                 role="alert"
-                className="mt-1.5 text-sm font-medium text-gold-hover"
+                className="mt-1.5 text-sm font-medium text-error"
               >
                 {errors.name}
               </p>
@@ -327,7 +327,7 @@ export function RSVP() {
               <p
                 id="wt-error"
                 role="alert"
-                className="mt-1.5 text-sm font-medium text-gold-hover"
+                className="mt-1.5 text-sm font-medium text-error"
               >
                 {errors.message}
               </p>

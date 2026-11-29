@@ -28,16 +28,41 @@ const scheherazade = Scheherazade_New({
   display: "swap",
 });
 
+const SITE_TITLE = "Undangan Walimatul Ursy — Mia & Fachrul";
+const SITE_DESCRIPTION =
+  "Selasa, 8 Desember 2026. Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah mengundang Bapak/Ibu/Saudara/i dalam acara Tasyakuran Walimatul Ursy Mia & Fachrul.";
+
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  title: "Undangan Walimatul Ursy — Mia & Fachrul",
-  description:
-    "Selasa, 8 Desember 2026. Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah mengundang Bapak/Ibu/Saudara/i dalam acara Tasyakuran Walimatul Ursy Mia & Fachrul.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Undangan Walimatul Ursy — Mia & Fachrul",
-    description:
-      "Selasa, 8 Desember 2026. Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah mengundang Bapak/Ibu/Saudara/i dalam acara Tasyakuran Walimatul Ursy Mia & Fachrul.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     type: "website",
     locale: "id_ID",
+    images: [
+      {
+        url: "/images/couple-duo.webp",
+        width: 960,
+        height: 1280,
+        alt: "Mia Siti Saniati dan Fachrul Septian Sutijar",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/images/couple-duo.webp"],
   },
 };
 

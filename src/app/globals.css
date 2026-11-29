@@ -8,6 +8,7 @@
   --color-gold: #8a602b;
   --color-gold-hover: #714d20;
   --color-gold-soft: #dec59a;
+  --color-error: #9b2c2c;
   --color-ink: #2a1e18;
   --color-muted: #5d4d43;
   --color-line: #e2d6c5;
@@ -165,26 +166,14 @@ label {
   contain-intrinsic-size: auto 96px;
 }
 
-@keyframes eqBar {
-  0%,
-  100% {
-    transform: scaleY(0.35);
-  }
-  50% {
-    transform: scaleY(1);
+@keyframes spinDisc {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-.eq-bar-1 {
-  animation: eqBar 1.05s ease-in-out infinite;
-}
-
-.eq-bar-2 {
-  animation: eqBar 0.85s ease-in-out 0.15s infinite;
-}
-
-.eq-bar-3 {
-  animation: eqBar 1.15s ease-in-out 0.3s infinite;
+.spin-disc {
+  animation: spinDisc 9s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -192,9 +181,7 @@ label {
   .hero-enter-2,
   .hero-enter-3,
   .hero-media-enter,
-  .eq-bar-1,
-  .eq-bar-2,
-  .eq-bar-3 {
+  .spin-disc {
     animation: none !important;
   }
 

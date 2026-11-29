@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { InvitationProvider } from "@/components/InvitationProvider";
 import { Mempelai } from "@/components/Mempelai";
+import { MusicPlayer } from "@/components/MusicPlayer";
 import { RSVP } from "@/components/RSVP";
 import { Toast } from "@/components/Toast";
 import { TurutMengundang } from "@/components/TurutMengundang";
@@ -37,6 +38,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         </div>
       </div>
 
+      <MusicPlayer />
       <BottomNav />
       <Toast />
     </InvitationProvider>

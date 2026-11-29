@@ -1,4 +1,5 @@
 import { WEDDING_DATA } from "@/lib/weddingData";
+import { MelatiDivider } from "./SundaOrnaments";
 
 export function Footer() {
   return (
@@ -7,7 +8,9 @@ export function Footer() {
       className="border-t border-line bg-ivory px-6 pt-16 pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-center sm:px-10 lg:pb-20"
     >
       <div className="mx-auto w-full max-w-[540px]">
-        <p className="text-[0.8125rem] font-medium text-gold">Terima kasih</p>
+        <p className="text-[0.8125rem] font-medium text-gold">
+          Hatur nuhun · Terima kasih
+        </p>
 
         <p className="mx-auto mt-4 max-w-[44ch] text-base leading-[1.7] text-ink">
           Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
@@ -21,7 +24,7 @@ export function Footer() {
           {WEDDING_DATA.coupleShort.groom}
         </p>
 
-        <div className="mx-auto my-5 h-px w-12 bg-line" aria-hidden="true" />
+        <MelatiDivider className="my-5" />
 
         <p className="text-sm text-muted">Hormat kami</p>
         <p className="mt-1 font-serif text-lg font-normal text-teak">
