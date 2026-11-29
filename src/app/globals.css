@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-teak: #261812;
+  --color-teak-deep: #1b110d;
+  --color-ivory: #f7f2ea;
+  --color-pearl: #fffdf9;
+  --color-gold: #8a602b;
+  --color-gold-hover: #714d20;
+  --color-gold-soft: #dec59a;
+  --color-ink: #2a1e18;
+  --color-muted: #5d4d43;
+  --color-line: #e2d6c5;
+  --color-sand-light: #e2d6c6;
+  --color-sand-muted: #b5a38e;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-arabic: var(--font-scheherazade), serif;
+}
+
+:root {
+  --teak: #261812;
+  --ivory: #f7f2ea;
+  --pearl: #fffdf9;
+  --gold: #8a602b;
+  --ink: #2a1e18;
+  --muted: #5d4d43;
+  --line: #e2d6c5;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+  scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+a,
+button,
+input,
+textarea,
+label {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(138, 96, 43, 0.14);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-ui),
+    border-color 150ms var(--ease-ui),
+    color 150ms var(--ease-ui),
+    transform 150ms var(--ease-ui);
+}
+
+.btn-primary {
+  border: 1px solid var(--gold);
+  background-color: var(--gold);
+  color: var(--pearl);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(42, 30, 24, 0.26);
+  background-color: transparent;
+  color: var(--teak);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    border-color: #714d20;
+    background-color: #714d20;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    border-color: var(--teak);
+    background-color: rgba(38, 24, 18, 0.04);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+  transition-duration: 90ms;
+}
+
+@keyframes heroTextEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroMediaSettle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-enter-1 {
+  animation: heroTextEnter 680ms var(--ease-enter) both;
+}
+
+.hero-enter-2 {
+  animation: heroTextEnter 620ms var(--ease-enter) 90ms both;
+}
+
+.hero-enter-3 {
+  animation: heroTextEnter 560ms var(--ease-enter) 170ms both;
+}
+
+.hero-media-enter {
+  animation: heroMediaSettle 1050ms var(--ease-enter) both;
+}
+
+.photo-zoom {
+  transition: transform 550ms var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .photo-zoom {
+    transform: scale(1.03);
+  }
+}
+
+.wish-item {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eqBar 1.05s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation: eqBar 0.85s ease-in-out 0.15s infinite;
+}
+
+.eq-bar-3 {
+  animation: eqBar 1.15s ease-in-out 0.3s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-media-enter,
+  .eq-bar-1,
+  .eq-bar-2,
+  .eq-bar-3 {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,37 @@
+import { WEDDING_DATA } from "@/lib/weddingData";
+
+export function Footer() {
+  return (
+    <footer
+      id="end"
+      className="border-t border-line bg-ivory px-6 pt-16 pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-center sm:px-10 lg:pb-20"
+    >
+      <div className="mx-auto w-full max-w-[540px]">
+        <p className="text-[0.8125rem] font-medium text-gold">Terima kasih</p>
+
+        <p className="mx-auto mt-4 max-w-[44ch] text-base leading-[1.7] text-ink">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+          Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
+          putra-putri kami. Atas kehadiran dan doa restunya kami ucapkan terima
+          kasih.
+        </p>
+
+        <p className="mt-6 font-serif text-[2rem] font-normal tracking-[-0.015em] text-teak">
+          {WEDDING_DATA.coupleShort.bride} &amp;{" "}
+          {WEDDING_DATA.coupleShort.groom}
+        </p>
+
+        <div className="mx-auto my-5 h-px w-12 bg-line" aria-hidden="true" />
+
+        <p className="text-sm text-muted">Hormat kami</p>
+        <p className="mt-1 font-serif text-lg font-normal text-teak">
+          {WEDDING_DATA.hostFamily}
+        </p>
+
+        <p className="mt-4 font-serif text-base italic text-muted">
+          Wassalamu’alaikum Warahmatullahi Wabarakatuh
+        </p>
+      </div>
+    </footer>
+  );
+}
