@@ -54,7 +54,7 @@ export const metadata: Metadata = {
         url: "/images/couple-duo.webp",
         width: 960,
         height: 1280,
-        alt: "Mia Siti Saniati dan Fachrul Septian Sutijar",
+        alt: "Mia Siti Saniati dan Fachrul Septian Sutizar",
       },
     ],
   },

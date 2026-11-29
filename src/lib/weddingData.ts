@@ -23,7 +23,7 @@ export const WEDDING_DATA = {
       height: 1200,
     },
     {
-      name: "Fachrul Septian Sutijar",
+      name: "Fachrul Septian Sutizar",
       childOrder: "Putra ke-2 dari",
       father: "Bpk. Tatang Hidayat",
       mother: "Ibu Uun Rukiah",
@@ -36,23 +36,9 @@ export const WEDDING_DATA = {
     title: "Tasyakuran Walimatul Ursy",
     day: "Selasa, 8 Desember 2026",
     time: "09.00 WIB – Selesai",
-    locationTitle: "Kp. Babakan Cikiray RT 02/RW 13",
+    locationTitle: "Kp. Babakan Cikiray RT 03/RW 13",
     locationLines: ["Desa Nanggeleng, Kec. Cipeundeuy", "Kab. Bandung Barat"],
   },
-  schedules: [
-    {
-      id: "walimatul-ursy",
-      title: "Tasyakuran Walimatul Ursy",
-      targetIso: "2026-12-08T09:00:00+07:00",
-      time: "09.00 WIB – Selesai",
-    },
-    {
-      id: "akad-nikah",
-      title: "Akad Nikah",
-      targetIso: "2026-12-13T09:00:00+07:00",
-      time: "09.00 – 11.00 WIB",
-    },
-  ],
   coHosts: [
     {
       name: "Keluarga Bapak Suparman & Ibu Rosmayati",
@@ -80,7 +66,7 @@ export const WEDDING_DATA = {
     },
     {
       name: "Saepul Malik, M.Pd",
-      role: "Ketua PKBM",
+      role: "Ketua Yayasan PKBM Al-Bayan",
     },
     {
       name: "Ibu Nining Yuningsih, S.Pd",
@@ -95,7 +81,7 @@ export const WEDDING_DATA = {
 
 export function buildCalendarIcs(): string {
   const escapedLocation =
-    "Kp. Babakan Cikiray RT 02/RW 13\\, Desa Nanggeleng\\, Kec. Cipeundeuy\\, Kab. Bandung Barat";
+    "Kp. Babakan Cikiray RT 03/RW 13\\, Desa Nanggeleng\\, Kec. Cipeundeuy\\, Kab. Bandung Barat";
 
   return [
     "BEGIN:VCALENDAR",
@@ -108,16 +94,7 @@ export function buildCalendarIcs(): string {
     "DTEND:20261208T080000Z",
     "SUMMARY:Tasyakuran Walimatul Ursy Mia & Fachrul",
     `LOCATION:${escapedLocation}`,
-    "DESCRIPTION:Tasyakuran Walimatul Ursy Mia Siti Saniati & Fachrul Septian Sutijar - Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah (09.00 WIB s/d Selesai)",
-    "END:VEVENT",
-    "BEGIN:VEVENT",
-    "UID:akad-nikah-mia-fachrul-20261213@undangan",
-    "DTSTAMP:20261127T000000Z",
-    "DTSTART:20261213T020000Z",
-    "DTEND:20261213T040000Z",
-    "SUMMARY:Akad Nikah Mia & Fachrul",
-    `LOCATION:${escapedLocation}`,
-    "DESCRIPTION:Akad Nikah Mia Siti Saniati & Fachrul Septian Sutijar - Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah (09.00 - 11.00 WIB)",
+    "DESCRIPTION:Tasyakuran Walimatul Ursy Mia Siti Saniati & Fachrul Septian Sutizar - Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah (09.00 WIB s/d Selesai)",
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");

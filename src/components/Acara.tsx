@@ -13,18 +13,14 @@ interface TimeLeft {
   seconds: string;
 }
 
-const DATE_FORMATTER = new Intl.DateTimeFormat("id-ID", {
+const EVENT_DATE = new Date(WEDDING_DATA.eventTargetIso);
+const FORMATTED_EVENT_DATE = new Intl.DateTimeFormat("id-ID", {
   weekday: "long",
   day: "numeric",
   month: "long",
   year: "numeric",
   timeZone: "Asia/Jakarta",
-});
-
-const FORMATTED_SCHEDULES = WEDDING_DATA.schedules.map((item) => ({
-  ...item,
-  formattedDate: DATE_FORMATTER.format(new Date(item.targetIso)),
-}));
+}).format(EVENT_DATE);
 
 const TWO_DIGIT_FORMATTER = new Intl.NumberFormat("id-ID", {
   minimumIntegerDigits: 2,
@@ -95,7 +91,7 @@ export function Acara() {
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Jadwal acara diunduh ke kalender");
+      showToast("File kalender diunduh");
     } catch {
       showToast(
         "Gagal mengunduh file kalender. Coba lagi atau catat tanggal secara manual"
@@ -125,64 +121,42 @@ export function Acara() {
           Waktu &amp; tempat
         </h2>
 
-        {/* Unified invitation schedule card: 2 events + 1 shared location (no duplication) */}
+        {/* Centered invitation schedule block */}
         <div className="mt-8 rounded-sm border border-line bg-pearl px-6 py-8 sm:px-8">
-          <div className="grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-            {FORMATTED_SCHEDULES.map((schedule, index) => (
-              <div
-                key={schedule.id}
-                className={`flex flex-col justify-between ${
-                  index === 0
-                    ? "pb-6 sm:pr-6 sm:pb-0"
-                    : "pt-6 sm:pt-0 sm:pl-6"
-                }`}
-              >
-                <h3 className="text-balance font-serif text-[1.25rem] font-normal leading-[1.3] text-teak">
-                  {schedule.title}
-                </h3>
-                <div className="mt-3">
-                  <p className="text-base font-medium text-teak">
-                    {schedule.formattedDate}
-                  </p>
-                  <p className="mt-1 text-sm text-ink">
-                    Pukul {schedule.time}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <h3 className="text-balance font-serif text-xl font-normal text-teak sm:text-2xl">
+            {event.title}
+          </h3>
 
-          <MelatiDivider className="my-6" />
+          <p className="mt-4 text-base font-medium text-teak">
+            {FORMATTED_EVENT_DATE}
+          </p>
+          <p className="mt-1 text-base text-ink">Pukul {event.time}</p>
 
-          {/* Single shared venue block */}
-          <div>
-            <p className="text-[0.8125rem] font-medium text-gold">
-              Lokasi kedua acara
-            </p>
-            <p className="mt-2 text-base leading-[1.65] text-ink">
-              <span className="block font-medium text-teak">
-                {event.locationTitle}
+          <MelatiDivider className="my-5" />
+
+          <p className="text-base leading-[1.65] text-ink">
+            <span className="block font-medium text-teak">
+              {event.locationTitle}
+            </span>
+            {event.locationLines.map((line) => (
+              <span key={line} className="block">
+                {line}
               </span>
-              {event.locationLines.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </p>
+            ))}
+          </p>
 
-            <button
-              type="button"
-              onClick={handleCopyAddress}
-              className="mt-3 inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm px-3 text-sm font-medium text-gold transition-colors hover:text-teak"
-            >
-              {copiedAddress ? (
-                <CheckIcon className="h-4 w-4" />
-              ) : (
-                <CopyIcon className="h-4 w-4" />
-              )}
-              <span>{copiedAddress ? "Alamat tersalin" : "Salin alamat"}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleCopyAddress}
+            className="mt-3 inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm px-3 text-sm font-medium text-gold transition-colors hover:text-teak"
+          >
+            {copiedAddress ? (
+              <CheckIcon className="h-4 w-4" />
+            ) : (
+              <CopyIcon className="h-4 w-4" />
+            )}
+            <span>{copiedAddress ? "Alamat tersalin" : "Salin alamat"}</span>
+          </button>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <a
@@ -210,7 +184,7 @@ export function Acara() {
         {/* Integrated countdown directly below */}
         <div id="hitung" className="mt-8">
           <p className="text-[0.8125rem] font-medium text-muted">
-            Menuju Tasyakuran Walimatul Ursy
+            Menuju hari pelaksanaan
           </p>
 
           <div

@@ -72,7 +72,7 @@ export function Hero() {
           <div className="relative aspect-[4/5] w-full overflow-hidden">
             <Image
               src="/images/couple-duo.webp"
-              alt="Mia Siti Saniati dan Fachrul Septian Sutijar"
+              alt="Mia Siti Saniati dan Fachrul Septian Sutizar"
               width={960}
               height={1280}
               sizes="216px"
