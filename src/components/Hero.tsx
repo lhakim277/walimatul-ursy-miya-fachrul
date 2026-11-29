@@ -15,10 +15,12 @@ const DESKTOP_LINKS = [
 ] as const;
 
 export function Hero() {
-  const { guestName } = useInvitation();
+  const { isOpen, guestName } = useInvitation();
   const [activeId, setActiveId] = useState<string>("couple");
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const elements = DESKTOP_LINKS.map((item) =>
       document.getElementById(item.id)
     ).filter((el): el is HTMLElement => el !== null);
@@ -42,25 +44,22 @@ export function Hero() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isOpen]);
 
   return (
-    <header
+    <aside
       id="hero"
-      aria-labelledby="hero-heading"
-      className="bg-sunda-cover relative flex min-h-[100svh] flex-col justify-between overflow-hidden border-b border-line bg-pearl px-6 pt-[calc(1.75rem+env(safe-area-inset-top))] pb-[calc(4.75rem+env(safe-area-inset-bottom))] text-center text-teak sm:px-10 lg:sticky lg:top-0 lg:h-[100svh] lg:border-r lg:border-b-0 lg:border-line lg:py-8"
+      aria-label="Sampul undangan"
+      className="bg-sunda-cover relative hidden flex-col justify-between overflow-hidden border-r border-line bg-pearl px-10 py-8 text-center text-teak lg:sticky lg:top-0 lg:flex lg:h-[100svh]"
     >
-      {/* Subtle architectural hairline inner frame like a printed Sundanese card */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-3 rounded-sm border border-gold/18 sm:inset-4"
+        className="pointer-events-none absolute inset-4 rounded-sm border border-gold/18"
       />
 
-      {/* Subtle Sundanese Mega Mendung corner watermarks on warm white paper */}
       <MegaMendungCorner position="top-left" tone="light" />
       <MegaMendungCorner position="bottom-right" tone="light" />
 
-      {/* Top Sunda Siger crown emblem + title */}
       <div className="relative z-[1] mx-auto flex w-full max-w-[400px] flex-col items-center">
         <SigerSundaIcon className="h-9 w-24 text-gold" />
         <p className="mt-2 text-[0.8125rem] font-medium text-gold">
@@ -68,64 +67,45 @@ export function Hero() {
         </p>
       </div>
 
-      {/* Center invitation cover composition */}
       <div className="relative z-[1] mx-auto my-auto flex w-full max-w-[380px] flex-col items-center py-5">
-        <div className="w-[min(60vw,230px)] overflow-hidden rounded-sm border border-line bg-ivory lg:w-[216px]">
+        <div className="w-[216px] overflow-hidden rounded-sm border border-line bg-ivory">
           <div className="relative aspect-[4/5] w-full overflow-hidden">
             <Image
               src="/images/couple-duo.webp"
               alt="Mia Siti Saniati dan Fachrul Septian Sutijar"
               width={960}
               height={1280}
-              priority
-              sizes="(max-width: 1024px) 230px, 216px"
-              className="hero-media-enter h-full w-full object-cover object-top"
+              sizes="216px"
+              className="h-full w-full object-cover object-top"
             />
           </div>
         </div>
 
-        <p className="hero-enter-1 mt-5 text-[0.8125rem] font-medium text-gold">
+        <p className="mt-5 text-[0.8125rem] font-medium text-gold">
           {WEDDING_DATA.eventSubtitle}
         </p>
 
-        <h1
-          id="hero-heading"
-          className="hero-enter-1 mt-1.5 text-balance font-serif text-[clamp(2.45rem,9vw,3.4rem)] font-normal leading-[1.08] tracking-[-0.02em] text-teak"
-        >
+        <h1 className="mt-1.5 text-balance font-serif text-[3.2rem] font-normal leading-[1.08] tracking-[-0.02em] text-teak">
           {WEDDING_DATA.coupleShort.bride} &amp;{" "}
           {WEDDING_DATA.coupleShort.groom}
         </h1>
 
-        <p className="hero-enter-2 mt-2 text-sm text-muted">
-          {WEDDING_DATA.dateLabel}
-        </p>
+        <p className="mt-2 text-sm text-muted">{WEDDING_DATA.dateLabel}</p>
 
-        {/* Personalized guest block */}
-        <div className="hero-enter-3 mt-5 w-full rounded-sm border border-line bg-ivory/75 px-5 py-3.5">
+        <div className="mt-5 w-full rounded-sm border border-line bg-ivory/75 px-5 py-3.5">
           <p className="text-[0.8125rem] font-medium text-gold">
             Wilujeng sumping · Kepada Yth.
           </p>
-          <p
-            id="guest"
-            className="mt-1 break-words font-serif text-xl font-normal italic text-teak"
-          >
+          <p className="mt-1 break-words font-serif text-xl font-normal italic text-teak">
             {guestName}
           </p>
         </div>
-
-        <a
-          href="#couple"
-          className="hero-enter-3 btn-primary mt-5 w-full lg:hidden"
-        >
-          Buka undangan
-        </a>
       </div>
 
-      {/* Bottom leaf bar: desktop section links + host family */}
       <div className="relative z-[1] mx-auto w-full max-w-[400px] border-t border-line pt-4">
         <nav
           aria-label="Navigasi undangan"
-          className="hidden items-center justify-center gap-6 pb-3 lg:flex"
+          className="flex items-center justify-center gap-6 pb-3"
         >
           {DESKTOP_LINKS.map((item) => {
             const isActive = activeId === item.id;
@@ -152,6 +132,6 @@ export function Hero() {
         </nav>
         <p className="text-[0.8125rem] text-muted">{WEDDING_DATA.hostFamily}</p>
       </div>
-    </header>
+    </aside>
   );
 }

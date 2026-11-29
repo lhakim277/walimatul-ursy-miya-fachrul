@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useInvitation } from "./InvitationProvider";
 
 const NAV_ITEMS = [
   { id: "couple", href: "#couple", label: "Mempelai" },
@@ -11,9 +12,12 @@ const NAV_ITEMS = [
 ] as const;
 
 export function BottomNav() {
+  const { isOpen } = useInvitation();
   const [activeId, setActiveId] = useState<string>("couple");
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const elements = NAV_ITEMS.map((item) =>
       document.getElementById(item.id)
     ).filter((el): el is HTMLElement => el !== null);
@@ -37,7 +41,9 @@ export function BottomNav() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [isOpen]);
+
+  if (!isOpen) return null;
 
   return (
     <nav

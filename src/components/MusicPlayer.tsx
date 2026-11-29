@@ -11,10 +11,11 @@ import { MusicIcon, MusicMutedIcon } from "./Icons";
 import { useInvitation } from "./InvitationProvider";
 
 export function MusicPlayer() {
-  const { showToast } = useInvitation();
+  const { isOpen, registerMusicStarter, showToast } = useInvitation();
   const playerRef = useRef<YouTubePlayer | null>(null);
   const buttonRef = useRef<HTMLButtonElement | null>(null);
   const userPausedRef = useRef(false);
+  const wantPlayRef = useRef(false);
 
   const [isReady, setIsReady] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -32,6 +33,7 @@ export function MusicPlayer() {
   }, []);
 
   const tryStartPlayback = useCallback(() => {
+    wantPlayRef.current = true;
     const player = playerRef.current;
     if (!player || userPausedRef.current) return;
 
@@ -44,10 +46,24 @@ export function MusicPlayer() {
     }
   }, []);
 
-  // Fallback for browsers that block unmuted autoplay on load (iOS Safari, Chrome):
-  // start playback seamlessly on the first tap, click, or key press anywhere on the page.
+  // Register synchronous starter so tapping "Buka undangan" plays audio immediately on iOS/Android
   useEffect(() => {
-    if (!isReady || isPlaying || hasError || userPausedRef.current) return;
+    registerMusicStarter(tryStartPlayback);
+    return () => registerMusicStarter(null);
+  }, [registerMusicStarter, tryStartPlayback]);
+
+  // Also attempt playback if player finishes loading right after Cover is opened
+  useEffect(() => {
+    if (isOpen && isReady && !isPlaying && !userPausedRef.current) {
+      tryStartPlayback();
+    }
+  }, [isOpen, isReady, isPlaying, tryStartPlayback]);
+
+  // Fallback for browsers that still wait for a tap after YouTube iframe becomes ready
+  useEffect(() => {
+    if (!isOpen || !isReady || isPlaying || hasError || userPausedRef.current) {
+      return;
+    }
 
     const handleFirstInteraction = (event: Event) => {
       const target = event.target as Node | null;
@@ -72,14 +88,13 @@ export function MusicPlayer() {
       window.removeEventListener("click", handleFirstInteraction);
       window.removeEventListener("keydown", handleFirstInteraction);
     };
-  }, [isReady, isPlaying, hasError, tryStartPlayback]);
+  }, [isOpen, isReady, isPlaying, hasError, tryStartPlayback]);
 
   const opts = useMemo<YouTubeProps["opts"]>(
     () => ({
       height: "200",
       width: "200",
       playerVars: {
-        autoplay: 1,
         playsinline: 1,
         controls: 0,
         loop: 1,
@@ -95,13 +110,13 @@ export function MusicPlayer() {
     playerRef.current = event.target;
     setIsReady(true);
 
-    if (!userPausedRef.current) {
+    if (wantPlayRef.current && !userPausedRef.current) {
       try {
         event.target.unMute?.();
         event.target.setVolume?.(100);
         event.target.playVideo();
       } catch {
-        // Will start on first user interaction via listener above
+        // Will start on next user interaction via listener above
       }
     }
   };
@@ -136,9 +151,11 @@ export function MusicPlayer() {
       const state = playerRef.current.getPlayerState();
       if (state === 1) {
         userPausedRef.current = true;
+        wantPlayRef.current = false;
         playerRef.current.pauseVideo();
       } else {
         userPausedRef.current = false;
+        wantPlayRef.current = true;
         playerRef.current.unMute?.();
         playerRef.current.setVolume?.(100);
         playerRef.current.playVideo();
@@ -150,32 +167,32 @@ export function MusicPlayer() {
     }
   };
 
-  if (hasError) return null;
-
   return (
     <>
-      <button
-        ref={buttonRef}
-        id="music"
-        type="button"
-        onClick={handleToggle}
-        aria-label={isPlaying ? "Jeda musik latar" : "Putar musik latar"}
-        aria-pressed={isPlaying}
-        title={isPlaying ? "Jeda musik" : "Putar musik"}
-        className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-50 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-gold-soft/70 bg-teak text-gold-soft shadow-[0_8px_22px_-8px_rgba(27,17,13,0.65)] transition-[transform,background-color,border-color] duration-150 hover:-translate-y-0.5 hover:border-gold-soft hover:bg-teak-deep active:translate-y-0.5 active:scale-95 lg:right-6 lg:bottom-6"
-      >
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-1 rounded-full border border-dashed border-gold-soft/45 ${
-            isPlaying ? "spin-disc" : ""
-          }`}
-        />
-        {isPlaying ? (
-          <MusicIcon className="relative z-[1] h-5 w-5" />
-        ) : (
-          <MusicMutedIcon className="relative z-[1] h-5 w-5 opacity-80" />
-        )}
-      </button>
+      {isOpen && !hasError && (
+        <button
+          ref={buttonRef}
+          id="music"
+          type="button"
+          onClick={handleToggle}
+          aria-label={isPlaying ? "Jeda musik latar" : "Putar musik latar"}
+          aria-pressed={isPlaying}
+          title={isPlaying ? "Jeda musik" : "Putar musik"}
+          className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-50 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-gold-soft/70 bg-teak text-gold-soft shadow-[0_8px_22px_-8px_rgba(27,17,13,0.65)] transition-[transform,background-color,border-color] duration-150 hover:-translate-y-0.5 hover:border-gold-soft hover:bg-teak-deep active:translate-y-0.5 active:scale-95 lg:right-6 lg:bottom-6"
+        >
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-1 rounded-full border border-dashed border-gold-soft/45 ${
+              isPlaying ? "spin-disc" : ""
+            }`}
+          />
+          {isPlaying ? (
+            <MusicIcon className="relative z-[1] h-5 w-5" />
+          ) : (
+            <MusicMutedIcon className="relative z-[1] h-5 w-5 opacity-80" />
+          )}
+        </button>
+      )}
 
       <div
         id="ytbox"

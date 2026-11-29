@@ -48,6 +48,11 @@ body {
   overflow-x: clip;
 }
 
+body.locked {
+  overflow: hidden;
+  height: 100svh;
+}
+
 a,
 button,
 input,
