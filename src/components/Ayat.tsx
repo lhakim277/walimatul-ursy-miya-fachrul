@@ -5,9 +5,11 @@ export function Ayat() {
     <section
       id="ayat"
       aria-label="Kutipan Al-Qur'an Surah Ar-Rum ayat 21"
-      className="scroll-mt-6 border-y border-line bg-ivory px-6 py-16 text-center sm:px-10 sm:py-20"
+      className="scroll-mt-6 bg-pearl text-center"
     >
-      <div className="mx-auto w-full max-w-[540px]">
+      <div className="sunda-kawung-strip" aria-hidden="true" />
+
+      <div className="mx-auto w-full max-w-[540px] px-6 py-16 sm:px-10 sm:py-20">
         <p
           lang="ar"
           dir="rtl"
@@ -34,6 +36,8 @@ export function Ayat() {
           QS. Ar-Rum : 21
         </p>
       </div>
+
+      <div className="sunda-kawung-strip" aria-hidden="true" />
     </section>
   );
 }

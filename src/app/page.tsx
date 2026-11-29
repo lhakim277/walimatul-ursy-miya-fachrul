@@ -25,7 +25,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
       <div className="min-h-[100svh] lg:grid lg:grid-cols-[minmax(380px,43%)_1fr] lg:items-start">
         <Hero />
 
-        <div className="min-w-0 bg-pearl">
+        <div className="min-w-0 bg-ivory">
           <main id="main-content" tabIndex={-1} className="focus:outline-none">
             <Mempelai />
             <Ayat />

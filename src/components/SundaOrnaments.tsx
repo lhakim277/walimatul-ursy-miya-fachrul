@@ -27,13 +27,18 @@ export function SigerSundaIcon({ className = "h-8 w-20" }: { className?: string 
 
 export function MegaMendungCorner({
   position,
+  tone = "light",
 }: {
   position: "top-left" | "bottom-right";
+  tone?: "light" | "dark";
 }) {
   const positionClass =
     position === "top-left"
       ? "top-0 left-0"
       : "right-0 bottom-0 rotate-180";
+
+  const colorClass =
+    tone === "dark" ? "text-gold-soft/14" : "text-gold/14";
 
   return (
     <svg
@@ -44,7 +49,7 @@ export function MegaMendungCorner({
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      className={`pointer-events-none absolute h-28 w-44 text-gold-soft/14 sm:h-32 sm:w-52 ${positionClass}`}
+      className={`pointer-events-none absolute h-28 w-44 sm:h-32 sm:w-52 ${colorClass} ${positionClass}`}
     >
       {/* Layered Mega Mendung cloud scrolls */}
       <path d="M-8 18 H48 C62 18, 66 8, 78 8 C90 8, 94 20, 108 20 C120 20, 126 12, 138 14 C148 16, 150 28, 138 32 H96 C82 32, 78 44, 62 44 H22 C10 44, 4 54, -8 54" />
@@ -56,13 +61,22 @@ export function MegaMendungCorner({
   );
 }
 
-export function MelatiDivider({ className = "my-6" }: { className?: string }) {
+export function MelatiDivider({
+  className = "my-6",
+  tone = "light",
+}: {
+  className?: string;
+  tone?: "light" | "dark";
+}) {
+  const lineClass = tone === "dark" ? "bg-gold-soft/25" : "bg-line";
+  const iconClass = tone === "dark" ? "text-gold-soft" : "text-gold";
+
   return (
     <div
       aria-hidden="true"
-      className={`flex items-center justify-center gap-3 text-gold ${className}`}
+      className={`flex items-center justify-center gap-3 ${iconClass} ${className}`}
     >
-      <span className="h-px w-12 bg-line" />
+      <span className={`h-px w-12 ${lineClass}`} />
       <svg
         viewBox="0 0 32 16"
         fill="none"
@@ -79,7 +93,7 @@ export function MelatiDivider({ className = "my-6" }: { className?: string }) {
         <circle cx="4.5" cy="8" r="1" fill="currentColor" stroke="none" />
         <circle cx="27.5" cy="8" r="1" fill="currentColor" stroke="none" />
       </svg>
-      <span className="h-px w-12 bg-line" />
+      <span className={`h-px w-12 ${lineClass}`} />
     </div>
   );
 }

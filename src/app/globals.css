@@ -176,6 +176,77 @@ label {
   animation: spinDisc 9s linear infinite;
 }
 
+/* ============================================================
+   Authentic Sundanese (Priangan) Subtle Background Textures
+   Whisper-quiet SVG motifs keeping text contrast > 7:1
+   ============================================================ */
+
+/* 1. Cover: Edge-masked embossed Batik Kawung Priangan on warm white */
+.bg-sunda-cover {
+  position: relative;
+}
+
+.bg-sunda-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%238A602B' stroke-opacity='0.095' stroke-width='1'%3E%3Cellipse cx='24' cy='12' rx='6.5' ry='10'/%3E%3Cellipse cx='24' cy='36' rx='6.5' ry='10'/%3E%3Cellipse cx='12' cy='24' rx='10' ry='6.5'/%3E%3Cellipse cx='36' cy='24' rx='10' ry='6.5'/%3E%3Ccircle cx='24' cy='24' r='1.6' fill='%238A602B' fill-opacity='0.14' stroke='none'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(
+    ellipse 68% 62% at 50% 48%,
+    transparent 34%,
+    #000 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 68% 62% at 50% 48%,
+    transparent 34%,
+    #000 100%
+  );
+}
+
+/* 2. Warm Ivory sections: Subtle Sundanese Rereng / Anyaman woven lattice */
+.bg-sunda-ivory {
+  position: relative;
+}
+
+.bg-sunda-ivory::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56' fill='none' stroke='%238A602B' stroke-opacity='0.055' stroke-width='0.9'%3E%3Cpath d='M28 0 L56 28 L28 56 L0 28 Z'/%3E%3Cpath d='M28 11 L45 28 L28 45 L11 28 Z' stroke-opacity='0.04'/%3E%3Ccircle cx='28' cy='28' r='1.2' fill='%238A602B' fill-opacity='0.09' stroke='none'/%3E%3C/svg%3E");
+  background-size: 56px 56px;
+}
+
+/* 3. Delicate Kawung Priangan border strip (for Ayat framing) */
+.sunda-kawung-strip {
+  height: 18px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background-color: var(--ivory);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18' viewBox='0 0 22 18' fill='none' stroke='%238A602B' stroke-opacity='0.34' stroke-width='0.95'%3E%3Cellipse cx='11' cy='4.5' rx='2.4' ry='3.5'/%3E%3Cellipse cx='11' cy='13.5' rx='2.4' ry='3.5'/%3E%3Cellipse cx='6.5' cy='9' rx='3.5' ry='2.4'/%3E%3Cellipse cx='15.5' cy='9' rx='3.5' ry='2.4'/%3E%3Ccircle cx='11' cy='9' r='1' fill='%238A602B' fill-opacity='0.45' stroke='none'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* 4. Teak Footer: Soft gold Kawung fading gently downward */
+.bg-sunda-teak {
+  position: relative;
+}
+
+.bg-sunda-teak::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44' fill='none' stroke='%23DEC59A' stroke-opacity='0.11' stroke-width='1'%3E%3Cellipse cx='22' cy='11' rx='6' ry='9'/%3E%3Cellipse cx='22' cy='33' rx='6' ry='9'/%3E%3Cellipse cx='11' cy='22' rx='9' ry='6'/%3E%3Cellipse cx='33' cy='22' rx='9' ry='6'/%3E%3Ccircle cx='22' cy='22' r='1.5' fill='%23DEC59A' fill-opacity='0.16' stroke='none'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-enter-1,
   .hero-enter-2,

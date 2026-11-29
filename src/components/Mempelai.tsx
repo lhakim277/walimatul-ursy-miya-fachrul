@@ -41,9 +41,9 @@ export function Mempelai() {
     <section
       id="couple"
       aria-labelledby="couple-heading"
-      className="scroll-mt-6 bg-pearl px-6 py-16 text-center sm:px-10 sm:py-20"
+      className="bg-sunda-ivory scroll-mt-6 bg-ivory px-6 py-16 text-center sm:px-10 sm:py-20"
     >
-      <div className="mx-auto w-full max-w-[540px]">
+      <div className="relative z-[1] mx-auto w-full max-w-[540px]">
         {/* Salam pembuka */}
         <p className="text-[0.8125rem] font-medium text-gold">
           Bismillahirrahmanirrahim

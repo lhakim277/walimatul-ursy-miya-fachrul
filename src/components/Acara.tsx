@@ -108,9 +108,9 @@ export function Acara() {
     <section
       id="acara"
       aria-labelledby="acara-heading"
-      className="scroll-mt-6 bg-pearl px-6 py-16 text-center sm:px-10 sm:py-20"
+      className="bg-sunda-ivory scroll-mt-6 bg-ivory px-6 py-16 text-center sm:px-10 sm:py-20"
     >
-      <div className="mx-auto w-full max-w-[540px]">
+      <div className="relative z-[1] mx-auto w-full max-w-[540px]">
         <p className="text-[0.8125rem] font-medium text-gold">Jadwal acara</p>
         <h2
           id="acara-heading"
@@ -120,7 +120,7 @@ export function Acara() {
         </h2>
 
         {/* Centered invitation schedule block */}
-        <div className="mt-8 rounded-sm border border-line bg-ivory/65 px-6 py-8 sm:px-8">
+        <div className="mt-8 rounded-sm border border-line bg-pearl px-6 py-8 sm:px-8">
           <h3 className="text-balance font-serif text-xl font-normal text-teak sm:text-2xl">
             {event.title}
           </h3>
@@ -188,7 +188,7 @@ export function Acara() {
           <div
             role="timer"
             aria-live="off"
-            className="mt-3 grid grid-cols-4 divide-x divide-line rounded-sm border border-line bg-ivory/40 py-4"
+            className="mt-3 grid grid-cols-4 divide-x divide-line rounded-sm border border-line bg-pearl py-4"
           >
             {countdownUnits.map((unit) => (
               <div key={unit.id} className="px-2">

@@ -5,7 +5,7 @@ export function TurutMengundang() {
     <section
       id="turut-mengundang"
       aria-labelledby="keluarga-heading"
-      className="scroll-mt-6 border-y border-line bg-ivory px-6 py-16 text-center sm:px-10 sm:py-20"
+      className="scroll-mt-6 border-y border-line bg-pearl px-6 py-16 text-center sm:px-10 sm:py-20"
     >
       <div className="mx-auto w-full max-w-[540px]">
         <p className="text-[0.8125rem] font-medium text-gold">

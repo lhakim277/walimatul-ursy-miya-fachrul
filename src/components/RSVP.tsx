@@ -199,9 +199,9 @@ export function RSVP() {
     <section
       id="ucapan"
       aria-labelledby="ucapan-heading"
-      className="scroll-mt-6 bg-pearl px-6 py-16 sm:px-10 sm:py-20"
+      className="bg-sunda-ivory scroll-mt-6 bg-ivory px-6 py-16 sm:px-10 sm:py-20"
     >
-      <div className="mx-auto w-full max-w-[540px]">
+      <div className="relative z-[1] mx-auto w-full max-w-[540px]">
         <div className="text-center">
           <p className="text-[0.8125rem] font-medium text-gold">
             Konfirmasi &amp; doa
@@ -221,7 +221,7 @@ export function RSVP() {
           id="wf"
           noValidate
           onSubmit={handleSubmit}
-          className="mt-8 grid gap-5 rounded-sm border border-line bg-ivory/50 p-5 sm:p-6"
+          className="mt-8 grid gap-5 rounded-sm border border-line bg-pearl p-5 sm:p-6"
         >
           <div>
             <label
