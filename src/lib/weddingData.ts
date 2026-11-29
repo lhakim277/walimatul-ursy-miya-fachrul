@@ -39,6 +39,20 @@ export const WEDDING_DATA = {
     locationTitle: "Kp. Babakan Cikiray RT 02/RW 13",
     locationLines: ["Desa Nanggeleng, Kec. Cipeundeuy", "Kab. Bandung Barat"],
   },
+  schedules: [
+    {
+      id: "walimatul-ursy",
+      title: "Tasyakuran Walimatul Ursy",
+      targetIso: "2026-12-08T09:00:00+07:00",
+      time: "09.00 WIB – Selesai",
+    },
+    {
+      id: "akad-nikah",
+      title: "Akad Nikah",
+      targetIso: "2026-12-13T09:00:00+07:00",
+      time: "09.00 – 11.00 WIB",
+    },
+  ],
   coHosts: [
     {
       name: "Keluarga Bapak Suparman & Ibu Rosmayati",
@@ -80,6 +94,9 @@ export const WEDDING_DATA = {
 } as const;
 
 export function buildCalendarIcs(): string {
+  const escapedLocation =
+    "Kp. Babakan Cikiray RT 02/RW 13\\, Desa Nanggeleng\\, Kec. Cipeundeuy\\, Kab. Bandung Barat";
+
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -89,9 +106,18 @@ export function buildCalendarIcs(): string {
     "DTSTAMP:20261127T000000Z",
     "DTSTART:20261208T020000Z",
     "DTEND:20261208T080000Z",
-    "SUMMARY:Walimatul Ursy Mia & Fachrul",
-    "LOCATION:Kp. Babakan Cikiray RT 02/RW 13\\, Desa Nanggeleng\\, Kec. Cipeundeuy\\, Kab. Bandung Barat",
+    "SUMMARY:Tasyakuran Walimatul Ursy Mia & Fachrul",
+    `LOCATION:${escapedLocation}`,
     "DESCRIPTION:Tasyakuran Walimatul Ursy Mia Siti Saniati & Fachrul Septian Sutijar - Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah (09.00 WIB s/d Selesai)",
+    "END:VEVENT",
+    "BEGIN:VEVENT",
+    "UID:akad-nikah-mia-fachrul-20261213@undangan",
+    "DTSTAMP:20261127T000000Z",
+    "DTSTART:20261213T020000Z",
+    "DTEND:20261213T040000Z",
+    "SUMMARY:Akad Nikah Mia & Fachrul",
+    `LOCATION:${escapedLocation}`,
+    "DESCRIPTION:Akad Nikah Mia Siti Saniati & Fachrul Septian Sutijar - Keluarga Bpk. Tatang Hidayat dan Ibu Uun Rukiah (09.00 - 11.00 WIB)",
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
