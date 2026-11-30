@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WEDDING_DATA, buildCalendarIcs } from "@/lib/weddingData";
+import {
+  WEDDING_DATA,
+  buildCalendarIcs,
+  type ScheduleItem,
+} from "@/lib/weddingData";
 import { CalendarIcon, CheckIcon, CopyIcon, MapPinIcon } from "./Icons";
 import { useInvitation } from "./InvitationProvider";
 import { MelatiDivider } from "./SundaOrnaments";
@@ -13,14 +17,19 @@ interface TimeLeft {
   seconds: string;
 }
 
-const EVENT_DATE = new Date(WEDDING_DATA.eventTargetIso);
-const FORMATTED_EVENT_DATE = new Intl.DateTimeFormat("id-ID", {
+const DATE_FORMATTER = new Intl.DateTimeFormat("id-ID", {
   weekday: "long",
   day: "numeric",
   month: "long",
   year: "numeric",
   timeZone: "Asia/Jakarta",
-}).format(EVENT_DATE);
+});
+
+const FORMATTED_SCHEDULES = WEDDING_DATA.schedules.map((item) => ({
+  ...item,
+  formattedDate: DATE_FORMATTER.format(new Date(item.targetIso)),
+  fullAddress: [item.locationTitle, ...item.locationLines].join(", "),
+}));
 
 const TWO_DIGIT_FORMATTER = new Intl.NumberFormat("id-ID", {
   minimumIntegerDigits: 2,
@@ -50,11 +59,8 @@ function computeTimeLeft(targetMs: number): TimeLeft {
 
 export function Acara() {
   const { showToast } = useInvitation();
-  const { event } = WEDDING_DATA;
   const [timeLeft, setTimeLeft] = useState<TimeLeft>(INITIAL_TIME);
-  const [copiedAddress, setCopiedAddress] = useState(false);
-
-  const fullAddress = [event.locationTitle, ...event.locationLines].join(", ");
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   useEffect(() => {
     const targetMs = new Date(WEDDING_DATA.eventTargetIso).getTime();
@@ -64,12 +70,14 @@ export function Acara() {
     return () => clearInterval(timer);
   }, []);
 
-  const handleCopyAddress = async () => {
+  const handleCopyAddress = async (scheduleId: string, fullAddress: string) => {
     try {
       await navigator.clipboard.writeText(fullAddress);
-      setCopiedAddress(true);
+      setCopiedId(scheduleId);
       showToast("Alamat disalin ke papan klip");
-      setTimeout(() => setCopiedAddress(false), 2000);
+      setTimeout(() => {
+        setCopiedId((current) => (current === scheduleId ? null : current));
+      }, 2000);
     } catch {
       showToast(
         "Gagal menyalin alamat. Silakan pilih dan salin teks secara manual"
@@ -77,21 +85,21 @@ export function Acara() {
     }
   };
 
-  const handleDownloadCalendar = () => {
+  const handleDownloadCalendar = (schedule: ScheduleItem) => {
     try {
-      const icsContent = buildCalendarIcs();
+      const icsContent = buildCalendarIcs(schedule);
       const blob = new Blob([icsContent], {
         type: "text/calendar;charset=utf-8",
       });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = "walimatul-ursy-mia-fachrul.ics";
+      link.download = schedule.icsFilename;
       document.body.appendChild(link);
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("File kalender diunduh");
+      showToast(`Kalender ${schedule.title} diunduh`);
     } catch {
       showToast(
         "Gagal mengunduh file kalender. Coba lagi atau catat tanggal secara manual"
@@ -121,70 +129,82 @@ export function Acara() {
           Waktu &amp; tempat
         </h2>
 
-        {/* Centered invitation schedule block */}
-        <div className="mt-8 rounded-sm border border-line bg-pearl px-6 py-8 sm:px-8">
-          <h3 className="text-balance font-serif text-xl font-normal text-teak sm:text-2xl">
-            {event.title}
-          </h3>
+        {/* Matching schedule cards for Tasyakuran Walimatul Ursy & Akad Nikah */}
+        <div className="mt-8 grid gap-5">
+          {FORMATTED_SCHEDULES.map((schedule) => {
+            const isCopied = copiedId === schedule.id;
 
-          <p className="mt-4 text-base font-medium text-teak">
-            {FORMATTED_EVENT_DATE}
-          </p>
-          <p className="mt-1 text-base text-ink">Pukul {event.time}</p>
+            return (
+              <div
+                key={schedule.id}
+                className="rounded-sm border border-line bg-pearl px-6 py-8 sm:px-8"
+              >
+                <h3 className="text-balance font-serif text-xl font-normal text-teak sm:text-2xl">
+                  {schedule.title}
+                </h3>
 
-          <MelatiDivider className="my-5" />
+                <p className="mt-4 text-base font-medium text-teak">
+                  {schedule.formattedDate}
+                </p>
+                <p className="mt-1 text-base text-ink">Pukul {schedule.time}</p>
 
-          <p className="text-base leading-[1.65] text-ink">
-            <span className="block font-medium text-teak">
-              {event.locationTitle}
-            </span>
-            {event.locationLines.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
-            ))}
-          </p>
+                <MelatiDivider className="my-5" />
 
-          <button
-            type="button"
-            onClick={handleCopyAddress}
-            className="mt-3 inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm px-3 text-sm font-medium text-gold transition-colors hover:text-teak"
-          >
-            {copiedAddress ? (
-              <CheckIcon className="h-4 w-4" />
-            ) : (
-              <CopyIcon className="h-4 w-4" />
-            )}
-            <span>{copiedAddress ? "Alamat tersalin" : "Salin alamat"}</span>
-          </button>
+                <p className="text-base leading-[1.65] text-ink">
+                  <span className="block font-medium text-teak">
+                    {schedule.locationTitle}
+                  </span>
+                  {schedule.locationLines.map((line) => (
+                    <span key={line} className="block">
+                      {line}
+                    </span>
+                  ))}
+                </p>
 
-          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <a
-              href={WEDDING_DATA.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary w-full sm:w-auto"
-            >
-              <MapPinIcon className="h-4 w-4" />
-              <span>Buka Google Maps</span>
-            </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopyAddress(schedule.id, schedule.fullAddress)
+                  }
+                  className="mt-3 inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-sm px-3 text-sm font-medium text-gold transition-colors hover:text-teak"
+                >
+                  {isCopied ? (
+                    <CheckIcon className="h-4 w-4" />
+                  ) : (
+                    <CopyIcon className="h-4 w-4" />
+                  )}
+                  <span>{isCopied ? "Alamat tersalin" : "Salin alamat"}</span>
+                </button>
 
-            <button
-              id="ics"
-              type="button"
-              onClick={handleDownloadCalendar}
-              className="btn-secondary w-full sm:w-auto"
-            >
-              <CalendarIcon className="h-4 w-4" />
-              <span>Simpan ke kalender</span>
-            </button>
-          </div>
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                  <a
+                    href={schedule.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary w-full sm:w-auto"
+                  >
+                    <MapPinIcon className="h-4 w-4" />
+                    <span>Buka Google Maps</span>
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleDownloadCalendar(schedule)}
+                    className="btn-secondary w-full sm:w-auto"
+                  >
+                    <CalendarIcon className="h-4 w-4" />
+                    <span>Simpan ke kalender</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         {/* Integrated countdown directly below */}
         <div id="hitung" className="mt-8">
           <p className="text-[0.8125rem] font-medium text-muted">
-            Menuju hari pelaksanaan
+            Menuju Tasyakuran Walimatul Ursy
           </p>
 
           <div
